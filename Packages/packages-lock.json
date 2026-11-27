@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.aisha.general-systems": {
+      "version": "file:C:/Unity Stuff/My Packages/Generic Project Packages",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.unity.2d.animation": {
       "version": "14.0.4",
       "depth": 0,
