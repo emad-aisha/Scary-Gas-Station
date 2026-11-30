@@ -1,0 +1,22 @@
+name: Discord push ping
+
+on: push
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the team on Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          AUTHOR: ${{ github.event.pusher.name }}
+          BRANCH: ${{ github.ref_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          URL: ${{ github.event.compare }}
+        run: |
+          jq -n \
+            --arg author "$AUTHOR" --arg branch "$BRANCH" \
+            --arg msg "$MESSAGE" --arg url "$URL" \
+            '{content: ("@everyone **" + $author + "** pushed to `" + $branch + "`\n" + $msg + "\n" + $url)[0:1900],
+              allowed_mentions: {parse: ["everyone"]}}' > payload.json
+          curl -sS -H "Content-Type: application/json" -d @payload.json "$WEBHOOK"
