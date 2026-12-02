@@ -6,7 +6,7 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping the team on Discord
+      - name: Post the push to Discord
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           AUTHOR: ${{ github.event.pusher.name }}
@@ -14,9 +14,19 @@ jobs:
           MESSAGE: ${{ github.event.head_commit.message }}
           URL: ${{ github.event.compare }}
         run: |
+          # Only pushes to main ping everyone. Personal branches still post, just quietly.
+          if [ "$BRANCH" = "main" ]; then
+            PING="@everyone "
+            PARSE='["everyone"]'
+          else
+            PING=""
+            PARSE='[]'
+          fi
+
           jq -n \
+            --arg ping "$PING" --argjson parse "$PARSE" \
             --arg author "$AUTHOR" --arg branch "$BRANCH" \
             --arg msg "$MESSAGE" --arg url "$URL" \
-            '{content: ("@everyone **" + $author + "** pushed to `" + $branch + "`\n" + $msg + "\n" + $url)[0:1900],
-              allowed_mentions: {parse: ["everyone"]}}' > payload.json
+            '{content: ($ping + "**" + $author + "** pushed to `" + $branch + "`\n" + $msg + "\n" + $url)[0:1900],
+              allowed_mentions: {parse: $parse}}' > payload.json
           curl -sS -H "Content-Type: application/json" -d @payload.json "$WEBHOOK"
