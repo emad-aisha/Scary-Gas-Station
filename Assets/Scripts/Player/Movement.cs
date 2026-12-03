@@ -22,15 +22,14 @@ public class Movement : MonoBehaviour {
     void Move(InputAction.CallbackContext context) {
         bool isRight = context.ReadValue<Vector2>().x > 0;
         if (context.ReadValue<Vector2>().x == 0 || internalTimer > 0) return;
-        // successfully tapped a/d && is off cooldown
-
-        internalTimer = inputCooldown;
-
+        // horizontal movement && off cooldown
         if (isDebugging) {
             string input = isRight ? "d" : "a";
             Debug.Log("you pressed " + input);
         }
 
-        gameObject.transform.Rotate(0, 90 * (isRight ? 1 : -1), 0);
+        internalTimer = inputCooldown;
+
+        if (gameObject) gameObject.transform.Rotate(0, 90 * (isRight ? 1 : -1), 0);
     }
 }
