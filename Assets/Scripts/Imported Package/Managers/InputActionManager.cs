@@ -9,6 +9,10 @@ public class InputActionManager : MonoBehaviour {
 
     // lets other scripts get the action they want from this specified inputAsset
     public InputAction GetAction(string actionToFind) { return inputAsset.FindActionMap(actionMap).FindAction(actionToFind); }
+    /// <summary>
+    /// <b>differentActionMap</b> refers to one that isnt in the default (find the action map name in the scene)
+    /// </summary>
+    public InputAction GetAction(string differentActionMap, string actionToFind) { return inputAsset.FindActionMap(differentActionMap).FindAction(actionToFind); }
 
 
     #region Setup
