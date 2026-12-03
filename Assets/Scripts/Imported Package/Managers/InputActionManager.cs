@@ -23,7 +23,10 @@ public class InputActionManager : MonoBehaviour {
     // sets up the instance and only makes sure there's one
     void Awake() {
         if (instance == null) instance = this;
-        else Destroy(this);
+        else {
+            Debug.LogWarning("Duplicate Found. Destroy " + gameObject);
+            Destroy(this);
+        }
     }
     #endregion
 

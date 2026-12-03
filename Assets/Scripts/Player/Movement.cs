@@ -13,6 +13,10 @@ public class Movement : MonoBehaviour {
         moveAction.performed += Move;
     }
 
+    void OnDestroy() {
+        moveAction.performed -= Move;
+    }
+
     void Update() {
         if (internalTimer > 0) {
             internalTimer -= Time.deltaTime;
@@ -30,6 +34,6 @@ public class Movement : MonoBehaviour {
 
         internalTimer = inputCooldown;
 
-        if (gameObject) gameObject.transform.Rotate(0, 90 * (isRight ? 1 : -1), 0);
+        if (gameObject != null) gameObject.transform.Rotate(0, 90 * (isRight ? 1 : -1), 0);
     }
 }
