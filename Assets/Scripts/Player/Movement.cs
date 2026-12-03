@@ -1,39 +1,52 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Turn))]
 public class Movement : MonoBehaviour {
 
-    [SerializeField] float inputCooldown = 0.1f;
-    [SerializeField] bool isDebugging = true;
-    float internalTimer = 0;
-    InputAction moveAction;
+    [SerializeField] GameObject cameraObject;
+    [SerializeField] float smoothTime = 0.5f;
+    [Header("Y Values")]
+    [SerializeField] float yMultiplier = 1;
+    [SerializeField] float yCap = 0.5f;
+
+    [Header("X Values")]
+    [SerializeField] float xMultiplier = 1;
+    [SerializeField] float xCap = 0.5f;
+
+    Vector3 originalPosition;
+    InputAction lookAction;
+
+    Vector3 newPosition;
+    Vector3 ignore;
+
+    Turn turn;
+
 
     void Start() {
-        moveAction = InputActionManager.instance.GetAction("Move");
-        moveAction.performed += Move;
-    }
+        originalPosition = cameraObject.transform.localPosition;
+        lookAction = InputActionManager.instance.GetAction("Mouse Position");
 
-    void OnDestroy() {
-        moveAction.performed -= Move;
+        turn = GetComponent<Turn>();
+        turn.OnTurn += ResetMovement;
     }
 
     void Update() {
-        if (internalTimer > 0) {
-            internalTimer -= Time.deltaTime;
-        }
+        UpdateNewPosition();
+
+        cameraObject.transform.localPosition = Vector3.SmoothDamp(cameraObject.transform.localPosition, newPosition, ref ignore, smoothTime);
     }
 
-    void Move(InputAction.CallbackContext context) {
-        bool isRight = context.ReadValue<Vector2>().x > 0;
-        if (context.ReadValue<Vector2>().x == 0 || internalTimer > 0) return;
-        // horizontal movement && off cooldown
-        if (isDebugging) {
-            string input = isRight ? "d" : "a";
-            Debug.Log("you pressed " + input);
-        }
 
-        internalTimer = inputCooldown;
+    void UpdateNewPosition() {
+        Vector3 lookValue = lookAction.ReadValue<Vector2>();
+        lookValue.x = Mathf.Clamp((lookValue.x - (Screen.width / 2)) / Screen.width, -xCap, xCap) * xMultiplier;
+        lookValue.y = Mathf.Clamp((lookValue.y - (Screen.height / 2)) / Screen.height, -yCap, yCap) * yMultiplier;
 
-        if (gameObject != null) gameObject.transform.Rotate(0, 90 * (isRight ? 1 : -1), 0);
+        newPosition = originalPosition + lookValue;
+    }
+
+    void ResetMovement() {
+        cameraObject.transform.localPosition = originalPosition;
     }
 }
