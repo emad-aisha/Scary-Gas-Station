@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 199644422}
   - component: {fileID: 199644421}
   - component: {fileID: 199644420}
+  - component: {fileID: 199644424}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -224,6 +225,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &199644424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199644419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce31f566f2fbff14e8e27396b9d4e59d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  newGameButton: {fileID: 1132888177}
+  continueButton: {fileID: 530775985}
+  optionsButton: {fileID: 835703935}
+  quitButton: {fileID: 1192053237}
+  continueLabel: {fileID: 843932366}
+  optionsPanel: {fileID: 0}
 --- !u!1 &203803042
 GameObject:
   m_ObjectHideFlags: 0
@@ -1660,7 +1679,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 3
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
