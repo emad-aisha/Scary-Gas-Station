@@ -18,7 +18,7 @@ jobs:
           if [ "$BRANCH" = "main"]; then
             PING="@everyone "
             PARSE='["everyone"]'
-            if ["$BRANCH" = "Sprint-1"]; then
+          else if ["$BRANCH" = "Sprint-1"]; then
             PING="@everyone "
             PARSE='["everyone"]'
           else
