@@ -335,7 +335,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 34
+  m_fontStyle: 32
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -553,6 +553,7 @@ GameObject:
   - component: {fileID: 530775986}
   - component: {fileID: 530775985}
   - component: {fileID: 530775984}
+  - component: {fileID: 530775988}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -682,6 +683,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 530775982}
   m_CullTransparentMesh: 1
+--- !u!114 &530775988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530775982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb96aa7fa0a4482499cda3bd1d4ea553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &835703932
 GameObject:
   m_ObjectHideFlags: 0
@@ -695,6 +708,7 @@ GameObject:
   - component: {fileID: 835703936}
   - component: {fileID: 835703935}
   - component: {fileID: 835703934}
+  - component: {fileID: 835703938}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -824,6 +838,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 835703932}
   m_CullTransparentMesh: 1
+--- !u!114 &835703938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835703932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb96aa7fa0a4482499cda3bd1d4ea553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &843932364
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,7 +940,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 34
+  m_fontStyle: 32
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -974,6 +1000,7 @@ GameObject:
   - component: {fileID: 1132888178}
   - component: {fileID: 1132888177}
   - component: {fileID: 1132888176}
+  - component: {fileID: 1132888180}
   m_Layer: 5
   m_Name: NewGameButton
   m_TagString: Untagged
@@ -1103,6 +1130,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1132888174}
   m_CullTransparentMesh: 1
+--- !u!114 &1132888180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132888174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb96aa7fa0a4482499cda3bd1d4ea553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &1141432616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1195,7 +1234,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 34
+  m_fontStyle: 32
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1382,6 +1421,7 @@ GameObject:
   - component: {fileID: 1192053238}
   - component: {fileID: 1192053237}
   - component: {fileID: 1192053236}
+  - component: {fileID: 1192053240}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1511,6 +1551,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1192053234}
   m_CullTransparentMesh: 1
+--- !u!114 &1192053240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192053234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb96aa7fa0a4482499cda3bd1d4ea553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
 --- !u!1 &1268491217
 GameObject:
   m_ObjectHideFlags: 0
@@ -1816,7 +1868,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 34
+  m_fontStyle: 32
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
