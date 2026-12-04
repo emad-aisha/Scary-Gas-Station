@@ -4,15 +4,14 @@ using UnityEngine.SceneManagement;
 /// Owns game flow: New Game / Continue, which night is being played,
 /// winning/losing a night, and scene loading. Lives in the MainMenu scene
 /// and survives scene loads.
-public class GameManager : MonoBehaviour
-{
+public class GameManager : MonoBehaviour {
     public static GameManager instance;
 
     [Header("Scenes")]
     [SerializeField] string mainMenuScene = "MainMenu";
     [Tooltip("The gameplay scene every night uses. SampleScene until the real one exists.")]
     [SerializeField] string nightScene = "SampleScene";
-    [Tooltip("Leave empty until the Win/Credits scene exists - go back to the main menu instead.")]
+    [Tooltip("Leave empty until the Win/Credits scene exists - we'll go back to the main menu instead.")]
     [SerializeField] string winScene = "";
 
     [Header("Game Settings")]
@@ -31,10 +30,8 @@ public class GameManager : MonoBehaviour
 
 
     #region Setup
-    void Awake()
-    {
-        if (instance != null && instance != this)
-        {
+    void Awake() {
+        if (instance != null && instance != this) {
             Destroy(gameObject);
             return;
         }
@@ -42,30 +39,35 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         Data = SaveSystem.Load();
+        GameSettings.ApplyAll();
+    }
+
+    void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
+    void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
+        // Each scene may have its own AudioSystemManager, so re-apply volumes
+        GameSettings.ApplyAudioGroups();
     }
     #endregion
 
 
     #region Menu Actions
-    public void NewGame()
-    {
+    public void NewGame() {
         Data = new SaveData { money = startingMoney };
         SaveSystem.Save(Data);   // overwrite any old save
         StartNight(1);
     }
 
-    public void ContinueGame()
-    {
-        if (!CanContinue)
-        {
+    public void ContinueGame() {
+        if (!CanContinue) {
             Debug.LogWarning("GameManager: Continue pressed but there's nothing to continue.");
             return;
         }
         StartNight(NextNight);
     }
 
-    public void QuitGame()
-    {
+    public void QuitGame() {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -76,15 +78,13 @@ public class GameManager : MonoBehaviour
 
 
     #region Night Flow
-    public void StartNight(int night)
-    {
+    public void StartNight(int night) {
         CurrentNight = Mathf.Clamp(night, 1, totalNights);
         LoadScene(nightScene);
     }
 
     ///Call when the player survives until 6 AM.
-    public void CompleteNight()
-    {
+    public void CompleteNight() {
         Data.lastNightWon = Mathf.Max(Data.lastNightWon, CurrentNight);
         if (CurrentNight >= totalNights) Data.gameCompleted = true;
         SaveSystem.Save(Data);
@@ -93,9 +93,8 @@ public class GameManager : MonoBehaviour
         else StartNight(CurrentNight + 1);
     }
 
-    /// Call when the player dies. 
-    public void FailNight()
-    {
+    ///Call when the player dies. Throws away anything earned/spent this night.
+    public void FailNight() {
         Data = SaveSystem.Load();
         ReturnToMainMenu();
     }
@@ -105,15 +104,13 @@ public class GameManager : MonoBehaviour
 
 
     #region Private Helpers
-    void LoadWinScreen()
-    {
+    void LoadWinScreen() {
         if (string.IsNullOrEmpty(winScene)) ReturnToMainMenu();
         else LoadScene(winScene);
     }
 
-    void LoadScene(string sceneName)
-    {
-        Time.timeScale = 1f;   
+    void LoadScene(string sceneName) {
+        Time.timeScale = 1f;   // in case we left from a paused state
         SceneManager.LoadScene(sceneName);
     }
     #endregion
@@ -127,8 +124,7 @@ public class GameManager : MonoBehaviour
     void DebugFailNight() { FailNight(); }
 
     [ContextMenu("Debug/Delete Save")]
-    void DebugDeleteSave()
-    {
+    void DebugDeleteSave() {
         SaveSystem.Delete();
         Data = new SaveData();
         Debug.Log("GameManager: save deleted.");
