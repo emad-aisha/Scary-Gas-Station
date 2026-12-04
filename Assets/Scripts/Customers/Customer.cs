@@ -1,9 +1,8 @@
 using UnityEngine;
 
-public class Customer : MonoBehaviour
-{
+public class Customer : MonoBehaviour, IClickReaction {
     [Header("Characterist")]
-    [SerializeField] float MaXPatienceTimer = 3f;
+    [SerializeField] float MaxPatienceTimer = 3f;
     [SerializeField] float SpawnRate = 2f;
     [SerializeField] int GreedValue = 1;
 
@@ -23,30 +22,26 @@ public class Customer : MonoBehaviour
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+    void Start() {
         ResetPatienceTimer();
     }
 
     // Update is called once per frame
-    void Update()
-    {
+    void Update() {
         //start the patience timer
         CustomerIsWaiting();
 
-        if (ZeroPatience())
-        {
+        if (ZeroPatience()) {
             CustomerIsLeaving();
-            Debug.Log("the customer just left you :(");
+            Debug.Log("the customer just left you :( ");
             ResetPatienceTimer();
+            InteractingWithCustomer();
         }
     }
 
-    void CustomerIsWaiting()
-    {
+    void CustomerIsWaiting() {
 
-        if (IsInteracting)
-        {
+        if (IsInteracting) {
             //begin the waiting game
             CurrentPatienceTimer -= Time.deltaTime;
             Debug.Log("the customer is waiting now....");
@@ -55,24 +50,25 @@ public class Customer : MonoBehaviour
 
 
 
-    public void InteractingWithCustomer()
-    {
-        IsInteracting = true;
-        Debug.Log("InteractingWithCustomer....");
+    void InteractingWithCustomer() {
+        IsInteracting = !IsInteracting;
     }
 
-    bool ZeroPatience()
-    {
-        return MaXPatienceTimer <= 0;
+    bool ZeroPatience() {
+        return CurrentPatienceTimer <= 0;
     }
 
-    bool CustomerIsLeaving()
-    {
+    bool CustomerIsLeaving() {
         return IsLeaving = true;
     }
 
-    void ResetPatienceTimer()
-    {
-        CurrentPatienceTimer = MaXPatienceTimer;
+    void ResetPatienceTimer() {
+        CurrentPatienceTimer = MaxPatienceTimer;
     }
+
+    //---- IClickReaction ----//
+    public void OnClickReaction() {
+        InteractingWithCustomer();
+    }
+
 }

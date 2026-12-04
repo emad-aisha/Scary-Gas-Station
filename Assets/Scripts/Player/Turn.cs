@@ -15,6 +15,7 @@ public class Turn : MonoBehaviour {
     void Start() {
         moveAction = InputActionManager.instance.GetAction("Move");
         moveAction.performed += Move;
+
     }
 
     void OnDestroy() {
