@@ -15,15 +15,16 @@ jobs:
           URL: ${{ github.event.compare }}
         run: |
           # Only pushes to main ping everyone. Personal branches still post, just quietly.
-          if [ "$BRANCH" == "Sprint-1"]; then
-            PING="@everyone "
-            PARSE='["everyone"]'
-          else if [ "$BRANCH" == "main"]; then
+          if [ "$BRANCH" == "main"]; then
             PING="@everyone "
             PARSE='["everyone"]'
           else
             PING=""
             PARSE='[]'
+          fi
+          if [ "$BRANCH" == "Sprint-1"]; then
+            PING="@everyone "
+            PARSE='["everyone"]'
           fi
 
           jq -n \
