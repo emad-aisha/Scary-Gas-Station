@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4039865784188055039}
-  - component: {fileID: 5327469771929182839}
+  - component: {fileID: 7113578995814989298}
   - component: {fileID: 1169467365532680999}
   m_Layer: 0
   m_Name: Player
@@ -34,7 +34,7 @@ Transform:
   - {fileID: 398466502713672241}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5327469771929182839
+--- !u!114 &7113578995814989298
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -43,10 +43,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1748518441853150852}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed4b285efad763b449fbfe8590d8ef73, type: 3}
+  m_Script: {fileID: 11500000, guid: d388ced50cd60d44c9ee49aadbcd4cde, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Movement
-  inputCooldown: 0.05
+  m_EditorClassIdentifier: Assembly-CSharp::TurnV2
+  facingDirection: 0
+  rotateObject: {fileID: 0}
+  smoothTime: 0.3
+  inputCooldown: 0.1
   isDebugging: 0
 --- !u!114 &1169467365532680999
 MonoBehaviour:
@@ -62,10 +65,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   cameraObject: {fileID: 3510516132695715694}
   smoothTime: 0.3
-  yMultiplier: 1
-  yCap: 0.2
-  xMultiplier: 1.4
-  xCap: 0.4
+  caps:
+  - direction: 0
+    yValues:
+      multiplier: 1
+      cap: 0.2
+    xValues:
+      multiplier: 1.4
+      cap: 0.4
+  - direction: 1
+    yValues:
+      multiplier: 1
+      cap: 0.1
+    xValues:
+      multiplier: 1
+      cap: 0.3
+  - direction: 2
+    yValues:
+      multiplier: 1
+      cap: 0.1
+    xValues:
+      multiplier: 1.2
+      cap: 0.4
+  - direction: 3
+    yValues:
+      multiplier: 1
+      cap: 0.1
+    xValues:
+      multiplier: 1
+      cap: 0.4
 --- !u!1 &3510516132695715694
 GameObject:
   m_ObjectHideFlags: 0
