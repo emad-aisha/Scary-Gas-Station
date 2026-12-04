@@ -68,5 +68,11 @@
         "*.slnx": "*.csproj"
     },
     "dotnet.defaultSolution": "Scary-Gas-Station-3D.slnx",
-    "dotnet.enableWorkspaceBasedDevelopment": false
+    "dotnet.enableWorkspaceBasedDevelopment": false,
+    "folder-customization.folders": [
+        {
+            "path": "Scary-Gas-Station-3D\\Assets\\Scripts\\Imported Package\\",
+            "color": "foldercustomization.AnsiColor247"
+        }
+    ]
 }
