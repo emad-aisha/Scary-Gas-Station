@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Customer : MonoBehaviour, IClickReaction {
@@ -8,12 +9,12 @@ public class Customer : MonoBehaviour, IClickReaction {
 
     float CurrentPatienceTimer;//Meter
 
-    [Header("Sounds/FX")]
-    [SerializeField] AudioClip CustomerWaiting;
-    [SerializeField] AudioClip CustomerIsLosingPatience;
-    [SerializeField] AudioClip CustomerIsTalking;
-    [SerializeField] AudioClip CustomerIsWalking;
-    [SerializeField] AudioClip CustomerLeftMoney;
+    //[Header("Sounds/FX")]
+    //[SerializeField] AudioClip CustomerWaiting;
+    //[SerializeField] AudioClip CustomerIsLosingPatience;
+    //[SerializeField] AudioClip CustomerIsTalking;
+    //[SerializeField] AudioClip CustomerIsWalking;
+    //[SerializeField] AudioClip CustomerLeftMoney;
 
     [Header("Debug")]
     [SerializeField] bool IsBlackOut = false;
@@ -28,6 +29,7 @@ public class Customer : MonoBehaviour, IClickReaction {
 
     // Update is called once per frame
     void Update() {
+
         //start the patience timer
         CustomerIsWaiting();
 
@@ -70,5 +72,4 @@ public class Customer : MonoBehaviour, IClickReaction {
     public void OnClickReaction() {
         InteractingWithCustomer();
     }
-
 }
