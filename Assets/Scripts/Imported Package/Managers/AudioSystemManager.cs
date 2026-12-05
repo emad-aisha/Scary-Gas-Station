@@ -67,6 +67,7 @@ public class AudioSystemManager : MonoBehaviour {
 
     void SetAudioGroups() {
         int size = Enum.GetValues(typeof(Group)).Length;
+        audioGroups = new List<AudioGroups>();
 
         for (int i = 0; i <= size; i++) {
             audioGroups.Add(new AudioGroups());
