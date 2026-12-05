@@ -4,10 +4,11 @@ using UnityEngine;
 public class Customer : MonoBehaviour, IClickReaction {
     [Header("Characterist")]
     [SerializeField] float MaxPatienceTimer = 3f;
-    [SerializeField] float SpawnRate = 2f;
     [SerializeField] int GreedValue = 1;
+    [SerializeField] int OrderGasChance = 50;
 
     float CurrentPatienceTimer;//Meter
+    int OrderChance;
 
     //[Header("Sounds/FX")]
     //[SerializeField] AudioClip CustomerWaiting;
@@ -18,39 +19,59 @@ public class Customer : MonoBehaviour, IClickReaction {
 
     [Header("Debug")]
     [SerializeField] bool IsBlackOut = false;
-    [SerializeField] bool IsLeaving = false;
     [SerializeField] bool IsInteracting = false;
 
-
+    public static bool IsLeaving = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
         ResetPatienceTimer();
+        OrderChance = Random.Range(1, 100);
+        IsLeaving = false;
     }
 
     // Update is called once per frame
     void Update() {
 
-        //start the patience timer
-        CustomerIsWaiting();
+        CustomerIsTryingToOrder();
+    }
 
-        if (ZeroPatience()) {
-            CustomerIsLeaving();
-            Debug.Log("the customer just left you :( ");
-            ResetPatienceTimer();
-            InteractingWithCustomer();
+    public void CustomerIsTryingToOrder() {
+
+        //start the patience timer
+        if (CustomerIsWaiting()) {
+
+            if (OrderChance <= OrderGasChance) {
+                //order gas
+                Debug.Log("gas");
+            }
+            else {
+                //order snacks
+                Debug.Log("snacks");
+                GreedValue = Random.Range(1, 10);
+            }
+
+            if (ZeroPatience()) {
+                IsLeaving = true;
+                //Debug.Log("the customer just left you :( ");
+
+                //leave "destroy it self"
+                Destroy(gameObject);
+
+                //ResetPatienceTimer();
+                //InteractingWithCustomer();
+            }
         }
     }
 
-    void CustomerIsWaiting() {
+    bool CustomerIsWaiting() {
 
         if (IsInteracting) {
             //begin the waiting game
             CurrentPatienceTimer -= Time.deltaTime;
-            Debug.Log("the customer is waiting now....");
+            return IsInteracting;
         }
+        return IsInteracting;
     }
-
-
 
     void InteractingWithCustomer() {
         IsInteracting = !IsInteracting;
@@ -60,8 +81,8 @@ public class Customer : MonoBehaviour, IClickReaction {
         return CurrentPatienceTimer <= 0;
     }
 
-    bool CustomerIsLeaving() {
-        return IsLeaving = true;
+    public bool IsCustomerLeaving() {
+        return IsLeaving;
     }
 
     void ResetPatienceTimer() {

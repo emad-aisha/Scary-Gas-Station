@@ -48,13 +48,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   MaxPatienceTimer: 3
-  SpawnRate: 2
   GreedValue: 0
-  CustomerWaiting: {fileID: 0}
-  CustomerIsLosingPatience: {fileID: 0}
-  CustomerIsTalking: {fileID: 0}
-  CustomerIsWalking: {fileID: 0}
-  CustomerLeftMoney: {fileID: 0}
+  OrderGasChance: 50
   IsBlackOut: 0
   IsLeaving: 0
   IsInteracting: 0

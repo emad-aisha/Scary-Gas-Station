@@ -45,5 +45,6 @@ public class InteractClick : MonoBehaviour {
                 TheCustomer.OnClickReaction();
             }
         }
+
     }
 }
