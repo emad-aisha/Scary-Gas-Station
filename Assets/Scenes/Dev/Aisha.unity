@@ -706,6 +706,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d78484cabdd14240aab65e79575475a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioSystemManager
+--- !u!1 &621094054 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1748518441853150852, guid: 685d9093585340147845ce85bb6511f9, type: 3}
+  m_PrefabInstance: {fileID: 2039462992}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &621094058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621094054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a66d02973729e984d9b2392bcb5eed51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractClick
 --- !u!1 &689877078
 GameObject:
   m_ObjectHideFlags: 0
@@ -1411,7 +1428,7 @@ PrefabInstance:
     - target: {fileID: 1169467365532680999, guid: 685d9093585340147845ce85bb6511f9, type: 3}
       propertyPath: turn
       value: 
-      objectReference: {fileID: 1666878309}
+      objectReference: {fileID: 0}
     - target: {fileID: 1169467365532680999, guid: 685d9093585340147845ce85bb6511f9, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1467,7 +1484,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1748518441853150852, guid: 685d9093585340147845ce85bb6511f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 621094058}
   m_SourcePrefab: {fileID: 100100000, guid: 685d9093585340147845ce85bb6511f9, type: 3}
 --- !u!1 &2043815308
 GameObject:
