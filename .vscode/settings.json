@@ -67,7 +67,7 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Scary-Gas-Station.slnx",
+    "dotnet.defaultSolution": "Scary-Gas-Station-3D.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false,
     "folder-customization.folders": [
         {
