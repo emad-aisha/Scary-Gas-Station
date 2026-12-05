@@ -37,7 +37,7 @@ public class CustomerManager : MonoBehaviour {
         //return
 
         SpawnTimer -= Time.deltaTime;
-        Debug.Log("The customer left the player");
+        //Debug.Log("The customer left the player");
     }
 
 

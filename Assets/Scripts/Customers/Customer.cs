@@ -17,49 +17,65 @@ public class Customer : MonoBehaviour, IClickReaction {
     //[SerializeField] AudioClip CustomerIsWalking;
     //[SerializeField] AudioClip CustomerLeftMoney;
 
+    [Header("Snacks/Sodas")]
+    [SerializeField] string[] SnacksAndSoda;
+
+    [Header("Gas")]
+    [SerializeField] int MaxGasStations = 4;
+
+
     [Header("Debug")]
     [SerializeField] bool IsBlackOut = false;
     [SerializeField] bool IsInteracting = false;
 
+    bool IsDoneOrdering = true;
     public static bool IsLeaving = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
         ResetPatienceTimer();
         OrderChance = Random.Range(1, 100);
+        GreedValue = Random.Range(0, 9);
+
+        Debug.Log("GreedValue: " + GreedValue);
+
         IsLeaving = false;
     }
 
     // Update is called once per frame
-    void Update() {
-
+    void FixedUpdate() {
+        //start the patience timer
+        CustomerIsWaiting();
         CustomerIsTryingToOrder();
     }
 
-    public void CustomerIsTryingToOrder() {
+    void CustomerIsTryingToOrder() {
 
-        //start the patience timer
-        if (CustomerIsWaiting()) {
+
+        if (IsDoneOrdering == false) {
 
             if (OrderChance <= OrderGasChance) {
                 //order gas
-                Debug.Log("gas");
+                int RandomGasNumber = Random.Range(1, MaxGasStations);
+                Debug.Log("Gas number: " + RandomGasNumber);
+                IsDoneOrdering = true;
             }
             else {
-                //order snacks
-                Debug.Log("snacks");
-                GreedValue = Random.Range(1, 10);
+                //order snacks/Sodas
+                for (int i = 0; i < GreedValue; i++) {
+                    Debug.Log("I want a " + SnacksAndSoda[Random.Range(1, SnacksAndSoda.Length)] + " Order number: " + i);
+                }
+                IsDoneOrdering = true;
+
             }
 
-            if (ZeroPatience()) {
-                IsLeaving = true;
-                //Debug.Log("the customer just left you :( ");
+        }
+        if (ZeroPatience()) {
+            //Debug.Log("the customer just left you :( ");
+            IsLeaving = true;
 
-                //leave "destroy it self"
-                Destroy(gameObject);
-
-                //ResetPatienceTimer();
-                //InteractingWithCustomer();
-            }
+            //leave "destroy it self"
+            Destroy(gameObject);
         }
     }
 
@@ -92,5 +108,6 @@ public class Customer : MonoBehaviour, IClickReaction {
     //---- IClickReaction ----//
     public void OnClickReaction() {
         InteractingWithCustomer();
+        IsDoneOrdering = false;
     }
 }

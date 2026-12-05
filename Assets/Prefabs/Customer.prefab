@@ -50,8 +50,13 @@ MonoBehaviour:
   MaxPatienceTimer: 3
   GreedValue: 0
   OrderGasChance: 50
+  SnacksAndSoda:
+  - Crush
+  - Snicker
+  - Baja Blast
+  - Nutter Butter
+  MaxGasStations: 2
   IsBlackOut: 0
-  IsLeaving: 0
   IsInteracting: 0
 --- !u!33 &1689803604392220313
 MeshFilter:
