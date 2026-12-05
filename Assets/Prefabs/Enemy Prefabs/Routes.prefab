@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 920908957179702748}
   - component: {fileID: 6236124223276353687}
   m_Layer: 0
-  m_Name: RouteEast
+  m_Name: Routes
   m_TagString: CoverEast
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
