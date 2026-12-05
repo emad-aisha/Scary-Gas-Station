@@ -14,8 +14,8 @@ jobs:
           MESSAGE: ${{ github.event.head_commit.message }}
           URL: ${{ github.event.compare }}
         run: |
-          # Only pushes to main ping everyone. Personal branches still post, just quietly.
-          if [ "$BRANCH" = "main" ]; then
+          # Only pushes to main ping everyone. Personal branches still post, just quietly. 
+          if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "Sprint-1" ]; then
             PING="@everyone "
             PARSE='["everyone"]'
           else
