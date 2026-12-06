@@ -31,6 +31,7 @@ public class Customer : MonoBehaviour, IClickReaction {
 
     bool IsDoneOrdering = true;
     public static bool IsLeaving = false;
+    int RandomGasNumber = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
@@ -38,6 +39,8 @@ public class Customer : MonoBehaviour, IClickReaction {
         OrderChance = Random.Range(1, 100);
         GreedValue = Random.Range(0, 9);
         IsLeaving = false;
+        RandomGasNumber = Random.Range(1, MaxGasStations);
+        PlayerDataManager.instance.OnGasEvent += CheckGas;
     }
 
     // Update is called once per frame
@@ -49,12 +52,10 @@ public class Customer : MonoBehaviour, IClickReaction {
 
     void CustomerIsTryingToOrder() {
 
-
         if (IsDoneOrdering == false) {
 
             if (OrderChance <= OrderGasChance) {
                 //order gas
-                int RandomGasNumber = Random.Range(1, MaxGasStations);
                 Debug.Log("Gas number: " + RandomGasNumber);
                 IsDoneOrdering = true;
             }
@@ -64,7 +65,6 @@ public class Customer : MonoBehaviour, IClickReaction {
                     Debug.Log("I want a " + SnacksAndSoda[Random.Range(1, SnacksAndSoda.Length)] + " Order number: " + i);
                 }
                 IsDoneOrdering = true;
-
             }
 
         }
@@ -90,31 +90,37 @@ public class Customer : MonoBehaviour, IClickReaction {
 
                 CurrentPatienceTimer -= Time.deltaTime;
             }
-
-            return IsInteracting;
         }
         return IsInteracting;
-    }
-
-    void InteractingWithCustomer() {
-        IsInteracting = !IsInteracting;
     }
 
     bool ZeroPatience() {
         return CurrentPatienceTimer <= 0;
     }
 
-    public bool IsCustomerLeaving() {
-        return IsLeaving;
-    }
+    public bool IsCustomerLeaving() => IsLeaving;
 
     void ResetPatienceTimer() {
         CurrentPatienceTimer = MaxPatienceTimer;
     }
 
+    void CheckGas(int InputedGasNumber) {
+        bool AskedForGas = OrderChance <= OrderGasChance;
+
+        if (AskedForGas && InputedGasNumber == RandomGasNumber) {
+            //pay
+        }
+        else {
+            IsLeaving = true;
+
+            //leave "destroy it self"
+            Destroy(gameObject);
+        }
+    }
+
     //---- IClickReaction ----//
     public void OnClickReaction() {
-        InteractingWithCustomer();
+        IsInteracting = true;
         IsDoneOrdering = false;
     }
 }
