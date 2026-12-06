@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 4039865784188055039}
   - component: {fileID: 7113578995814989298}
   - component: {fileID: 1169467365532680999}
+  - component: {fileID: 1671759751734411154}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -189,10 +190,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   cameraObject: {fileID: 4127639041059823715}
   smoothTime: 0.3
+  outsideTransform: {fileID: 0}
   yMultiplier: 0.8
   yCap: 0.1
   xMultiplier: 0.8
   xCap: 0.3
+--- !u!114 &1671759751734411154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748518441853150852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a66d02973729e984d9b2392bcb5eed51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractClick
 --- !u!1 &3510516132695715694
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,8 +5,10 @@ using UnityEngine;
 public class PlayerDataManager : MonoBehaviour {
     public static PlayerDataManager instance;
 
+    #region Delegates and Events
     public delegate void OnGasDelegate(int number);
     public delegate void OnCompleteInteractionDelegate(List<SnackOptions> snacks);
+    public delegate void OnDoorInteractDelegate(bool isInside);
 
     #region Gas Event
     public event OnGasDelegate OnGasEvent;
@@ -38,15 +40,24 @@ public class PlayerDataManager : MonoBehaviour {
 
     #endregion
 
+    #region Door Event
+    public event OnDoorInteractDelegate OnDoorInteract;
+    [Obsolete]
+    public void InvokeDoorInteract(bool isInside) => OnDoorInteract?.Invoke(isInside);
+
+    #endregion
 
 
     void OnDisable() {
         OnGasEvent = null;
         OnCompleteInteraction = null;
+        OnDoorInteract = null;
     }
 
+    #endregion
+
     // Singleton Setup
-    void Start() {
+    void Awake() {
         if (instance == null) instance = this;
         else {
             Debug.LogWarning("Found Duplicate PlayerDataManager. Deleteing self on " + gameObject);

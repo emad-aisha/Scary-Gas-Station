@@ -1089,23 +1089,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 074b45ed6a9ac42499c1f2ba6f856bfe, type: 3}
---- !u!1 &621094054 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1748518441853150852, guid: 685d9093585340147845ce85bb6511f9, type: 3}
-  m_PrefabInstance: {fileID: 2039462992}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &621094058
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 621094054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a66d02973729e984d9b2392bcb5eed51, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractClick
 --- !u!1001 &681222128
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2431,6 +2414,7 @@ GameObject:
   - component: {fileID: 1385216159}
   - component: {fileID: 1385216158}
   - component: {fileID: 1385216157}
+  - component: {fileID: 1385216160}
   m_Layer: 0
   m_Name: Exit Door
   m_TagString: Untagged
@@ -2446,12 +2430,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1385216155}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2.77, y: 1.55, z: 2.48}
   m_LocalScale: {x: 1.91, y: 3.24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1671719230}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1385216157
 BoxCollider:
@@ -2531,6 +2515,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1385216155}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1385216160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385216155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da74f25d7d1710046a98a84886aaec0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  cooldown: 0.1
 --- !u!4 &1432951435 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2878879379467781805, guid: 074b45ed6a9ac42499c1f2ba6f856bfe, type: 3}
@@ -2582,7 +2579,6 @@ Transform:
   - {fileID: 1715625551}
   - {fileID: 1282192958}
   - {fileID: 2141779016}
-  - {fileID: 1385216156}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1715625550
@@ -2923,13 +2919,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1169467365532680999, guid: 685d9093585340147845ce85bb6511f9, type: 3}
-      propertyPath: turn
+      propertyPath: outsideTransform
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1169467365532680999, guid: 685d9093585340147845ce85bb6511f9, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2111783279}
     - target: {fileID: 1748518441853150852, guid: 685d9093585340147845ce85bb6511f9, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2974,17 +2966,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5327469771929182839, guid: 685d9093585340147845ce85bb6511f9, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1748518441853150852, guid: 685d9093585340147845ce85bb6511f9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 621094058}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 685d9093585340147845ce85bb6511f9, type: 3}
 --- !u!1 &2043815308
 GameObject:
@@ -3264,6 +3249,37 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+--- !u!1 &2111783278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2111783279}
+  m_Layer: 0
+  m_Name: OutsidePosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &2111783279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111783278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.31, y: 1, z: 5.43}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2124547822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2878879379467781805, guid: 074b45ed6a9ac42499c1f2ba6f856bfe, type: 3}
@@ -3449,7 +3465,9 @@ SceneRoots:
   - {fileID: 1888982356}
   - {fileID: 1241378308}
   - {fileID: 2039462992}
+  - {fileID: 2111783279}
   - {fileID: 1173248164}
   - {fileID: 1671719230}
   - {fileID: 689877079}
   - {fileID: 544410514}
+  - {fileID: 1385216156}
