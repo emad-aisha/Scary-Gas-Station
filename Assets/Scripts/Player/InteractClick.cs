@@ -4,30 +4,30 @@ using UnityEngine.InputSystem;
 public class InteractClick : MonoBehaviour {
 
     // Actions
-    InputAction ClickAction;
-    InputAction MousePos;
+    InputAction clickAction;
+    InputAction mousePos;
 
     void Start() {
-        ClickAction = InputActionManager.instance.GetAction("Interact");
-        MousePos = InputActionManager.instance.GetAction("Mouse Position");
+        clickAction = InputActionManager.instance.GetAction("Interact");
+        mousePos = InputActionManager.instance.GetAction("Mouse Position");
 
-        ClickAction.performed += ClickedCustomer;
+        clickAction.performed += ClickedCustomer;
     }
 
 
     void ClickedCustomer(InputAction.CallbackContext context) {
-
         // get mouse position so the ray will be there
-        Ray CameraRay = Camera.main.ScreenPointToRay(MousePos.ReadValue<Vector2>());
+        Ray cameraRay = Camera.main.ScreenPointToRay(mousePos.ReadValue<Vector2>());
+        // Debug.DrawRay(cameraRay.origin, cameraRay.direction, Color.red, 2);
 
         // check if the object was clicked
-        bool HasClickedObject = Physics.Raycast(CameraRay, out RaycastHit hit);
+        bool hasClickedObject = Physics.Raycast(cameraRay, out RaycastHit hit);
 
         // also check if the object has an IClickReaction interface
-        if (HasClickedObject && hit.transform.TryGetComponent(out IClickReaction ClickedObject)) {
+        if (hasClickedObject && hit.transform.TryGetComponent(out IClickReaction clickedObject)) {
 
             // Call the interface
-            ClickedObject.OnClickReaction();
+            clickedObject.OnClickReaction();
         }
 
     }
