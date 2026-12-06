@@ -109,6 +109,7 @@ public class Customer : MonoBehaviour, IClickReaction {
 
         if (AskedForGas && InputedGasNumber == RandomGasNumber) {
             //pay
+            Debug.Log("The customer paid you");
         }
         else {
             IsLeaving = true;
