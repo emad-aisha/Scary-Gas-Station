@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   MaxPatienceTimer: 3
+  BlackOutMultiplier: 2
   GreedValue: 0
   OrderGasChance: 50
   SnacksAndSoda:

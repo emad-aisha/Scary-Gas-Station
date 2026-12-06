@@ -4,6 +4,7 @@ using UnityEngine;
 public class Customer : MonoBehaviour, IClickReaction {
     [Header("Characterist")]
     [SerializeField] float MaxPatienceTimer = 3f;
+    [SerializeField] float BlackOutMultiplier = 0.3f;
     [SerializeField] int GreedValue = 1;
     [SerializeField] int OrderGasChance = 50;
 
@@ -36,9 +37,6 @@ public class Customer : MonoBehaviour, IClickReaction {
         ResetPatienceTimer();
         OrderChance = Random.Range(1, 100);
         GreedValue = Random.Range(0, 9);
-
-        Debug.Log("GreedValue: " + GreedValue);
-
         IsLeaving = false;
     }
 
@@ -83,7 +81,16 @@ public class Customer : MonoBehaviour, IClickReaction {
 
         if (IsInteracting) {
             //begin the waiting game
-            CurrentPatienceTimer -= Time.deltaTime;
+
+            if (IsBlackOut) {
+
+                CurrentPatienceTimer -= Time.deltaTime * BlackOutMultiplier;
+            }
+            else {
+
+                CurrentPatienceTimer -= Time.deltaTime;
+            }
+
             return IsInteracting;
         }
         return IsInteracting;
