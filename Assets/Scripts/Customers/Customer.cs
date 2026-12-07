@@ -1,4 +1,4 @@
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Customer : MonoBehaviour, IClickReaction {
@@ -19,7 +19,8 @@ public class Customer : MonoBehaviour, IClickReaction {
     //[SerializeField] AudioClip CustomerLeftMoney;
 
     [Header("Snacks/Sodas")]
-    [SerializeField] string[] SnacksAndSoda;
+    [SerializeField] List<PlayerDataManager.SnackOptions> SnacksAndSoda;
+    [SerializeField] int MaxSnacksOptions = 4;
 
     [Header("Gas")]
     [SerializeField] int MaxGasStations = 4;
@@ -41,6 +42,7 @@ public class Customer : MonoBehaviour, IClickReaction {
         IsLeaving = false;
         RandomGasNumber = Random.Range(1, MaxGasStations);
         PlayerDataManager.instance.OnGasEvent += CheckGas;
+        PlayerDataManager.instance.OnCompleteInteraction += CheckSnacks;
     }
 
     // Update is called once per frame
@@ -57,23 +59,19 @@ public class Customer : MonoBehaviour, IClickReaction {
             if (OrderChance <= OrderGasChance) {
                 //order gas
                 Debug.Log("Gas number: " + RandomGasNumber);
-                IsDoneOrdering = true;
             }
             else {
                 //order snacks/Sodas
                 for (int i = 0; i < GreedValue; i++) {
-                    Debug.Log("I want a " + SnacksAndSoda[Random.Range(1, SnacksAndSoda.Length)] + " Order number: " + i);
+                    Debug.Log("I want a " + (PlayerDataManager.SnackOptions)Random.Range(1, MaxSnacksOptions) + " Order number: " + i);
+                    SnacksAndSoda.Add((PlayerDataManager.SnackOptions)Random.Range(1, MaxSnacksOptions));
                 }
-                IsDoneOrdering = true;
             }
+            IsDoneOrdering = true;
 
         }
         if (ZeroPatience()) {
-            //Debug.Log("the customer just left you :( ");
-            IsLeaving = true;
-
-            //leave "destroy it self"
-            Destroy(gameObject);
+            CustomerLeft();
         }
     }
 
@@ -112,11 +110,34 @@ public class Customer : MonoBehaviour, IClickReaction {
             Debug.Log("The customer paid you");
         }
         else {
-            IsLeaving = true;
-
-            //leave "destroy it self"
-            Destroy(gameObject);
+            CustomerLeft();
         }
+    }
+
+    void CheckSnacks(List<PlayerDataManager.SnackOptions> snacks) {
+        bool IsOrderTheSame = true;
+
+        for (int i = 0; i < SnacksAndSoda.Count; i++) {
+            if (snacks.Contains(SnacksAndSoda[i])) {
+                //will pay
+            }
+            else {
+                IsOrderTheSame = false;
+                break;
+            }
+        }
+
+        if (!IsOrderTheSame) {
+            Debug.Log("The customer CustomerLeft();");
+            CustomerLeft();
+        }
+
+    }
+    void CustomerLeft() {
+        IsLeaving = true;
+
+        //leave "destroy it self"
+        Destroy(gameObject);
     }
 
     //---- IClickReaction ----//
