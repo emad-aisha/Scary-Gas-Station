@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Turn : MonoBehaviour
-{
+public class Turn : MonoBehaviour {
     InputAction moveAction;
 
     [SerializeField] float inputCooldown = 0.1f;
@@ -14,26 +13,25 @@ public class Turn : MonoBehaviour
     public event OnTurnEvent OnTurn;
 
     #region Setup
-    void Start()
-    {
+    void Start() {
         moveAction = InputActionManager.instance.GetAction("Move");
         moveAction.performed += Rotate;
         newAngle = 180;
+
+        PlayerDataManager.instance.OnDoorInteract += LookBackOutside;
     }
 
     void OnDestroy() { OnTurn = null; }
 
     #endregion
 
-    void Update()
-    {
+    void Update() {
         if (internalTimer > 0) { internalTimer -= Time.deltaTime; }
 
-        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, newAngle, 0)), smoothTime);
+        gameObject.transform.localRotation = Quaternion.Lerp(gameObject.transform.localRotation, Quaternion.Euler(new Vector3(0, newAngle, 0)), smoothTime);
     }
 
-    void Rotate(InputAction.CallbackContext context)
-    {
+    void Rotate(InputAction.CallbackContext context) {
         bool isRight = context.ReadValue<Vector2>().x > 0;
         if (context.ReadValue<Vector2>().x == 0 || internalTimer > 0) return;
         // horizontal movement && off cooldown
@@ -41,7 +39,23 @@ public class Turn : MonoBehaviour
 
 
         newAngle += 90 * (isRight ? 1 : -1);
+        if (newAngle >= 360) newAngle = 0;
+        else if (newAngle <= -360) newAngle = 0;
+
         OnTurn?.Invoke();
+    }
+    void RotateWithoutContext() {
+        newAngle += 90;
+        if (newAngle >= 360) newAngle = 0;
+        else if (newAngle <= -360) newAngle = 0;
+
+        OnTurn?.Invoke();
+    }
+
+
+    void LookBackOutside(bool isInside) {
+        RotateWithoutContext();
+        RotateWithoutContext();
     }
 
 }
