@@ -40,6 +40,7 @@ public class Movement : MonoBehaviour {
 
     void UpdateNewPosition() {
         Vector3 lookValue = lookAction.ReadValue<Vector2>();
+        lookValue.z = 0;// this is for you teehee
         lookValue.x = Mathf.Clamp((lookValue.x - (Screen.width / 2)) / Screen.width, -xCap, xCap) * xMultiplier;
         lookValue.y = Mathf.Clamp((lookValue.y - (Screen.height / 2)) / Screen.height, -yCap, yCap) * yMultiplier;
 

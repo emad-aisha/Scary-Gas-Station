@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Turn : MonoBehaviour {
+public class Turn : MonoBehaviour
+{
     InputAction moveAction;
 
     [SerializeField] float inputCooldown = 0.1f;
@@ -13,7 +14,8 @@ public class Turn : MonoBehaviour {
     public event OnTurnEvent OnTurn;
 
     #region Setup
-    void Start() {
+    void Start()
+    {
         moveAction = InputActionManager.instance.GetAction("Move");
         moveAction.performed += Rotate;
         newAngle = 180;
@@ -23,13 +25,15 @@ public class Turn : MonoBehaviour {
 
     #endregion
 
-    void Update() {
+    void Update()
+    {
         if (internalTimer > 0) { internalTimer -= Time.deltaTime; }
 
         transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(new Vector3(0, newAngle, 0)), smoothTime);
     }
 
-    void Rotate(InputAction.CallbackContext context) {
+    void Rotate(InputAction.CallbackContext context)
+    {
         bool isRight = context.ReadValue<Vector2>().x > 0;
         if (context.ReadValue<Vector2>().x == 0 || internalTimer > 0) return;
         // horizontal movement && off cooldown
