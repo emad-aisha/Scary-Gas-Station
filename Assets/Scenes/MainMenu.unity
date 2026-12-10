@@ -8002,7 +8002,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   mainMenuScene: MainMenu
-  nightScene: SampleScene
+  nightScene: GameMap
   winScene: 
   totalNights: 5
   startingMoney: 0
@@ -8508,20 +8508,20 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Aisha Emad  -  Player, Camera, Shop, Laptop UI & Map Assets
 
-    
+
 
     Joel
     Ojeda Calderon -  Menus, Options, Save, Night System & HUD
 
-    
 
-    Kegan
-    Campise -  Entity AI & Power System
 
-    
+    Kegan Campise
+    -  Entity AI & Power System
 
-    Mathurin  Genty -  Customers,
-    Map & Sound Design'
+
+
+    Mathurin  Genty -  Customers, Map & Sound
+    Design'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
