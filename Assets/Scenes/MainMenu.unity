@@ -4135,19 +4135,18 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'W / S  or  mouse to screen edge  -  Look left / right
 
-    
 
-    Left
-    Click  -  Interact
 
-    
+    Left Click 
+    -  Interact
+
+
 
     Click + Drag  -  Move snacks / fuses
 
-    
 
-    F 
-    -  Flashlight'
+
+    F  -  Flashlight'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8507,21 +8506,22 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Aisha Emad  -  Player / Design
+  m_text: 'Aisha Emad  -  Player, Camera, Shop, Laptop UI & Map Assets
 
     
 
-    Joel  Calderon -  UI, Save
-    & Night Systems
+    Joel
+    Ojeda Calderon -  Menus, Options, Save, Night System & HUD
 
     
 
-    Kegan Campise  -  AI Entity
+    Kegan
+    Campise -  Entity AI & Power System
 
     
 
-    Mathurin 
-    Gentin -  Map & Sound Design'
+    Mathurin  Genty -  Customers,
+    Map & Sound Design'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
