@@ -6,6 +6,10 @@ root = true
 csharp_new_line_before_open_brace = none
 
 # Unix-style newlines with a newline ending every file
+
+# CS0612: Type or member is obsolete
+dotnet_diagnostic.CS0612.severity = warning
+
 [*]
 end_of_line = lf
 insert_final_newline = true
