@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 384767dbbd4b39947926ce68f5adb438, type: 3}
   m_Name: Night3
   m_EditorClassIdentifier: Assembly-CSharp::NightConfig
-  nightNumber: 1
+  nightNumber: 3
   designNotes: 
   realSecondsPerHour: 60
   entityAiLevel: 1

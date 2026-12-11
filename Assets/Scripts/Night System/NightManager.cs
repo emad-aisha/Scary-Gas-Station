@@ -3,9 +3,8 @@ using System.Collections;
 using UnityEngine;
 
 /// Runs one night: picks the right NightConfig from the save, runs the
-/// 12 AM > 6 AM clock, and tells the GameManager when the night is won or lost.
+/// 12 AM -> 6 AM clock, and tells the GameManager when the night is won or lost.
 /// Put ONE of these in the night scene.
-
 public class NightManager : MonoBehaviour {
     public static NightManager instance;
 
@@ -21,13 +20,17 @@ public class NightManager : MonoBehaviour {
     [Tooltip("Seconds to show '6 AM' before loading the next night")]
     [SerializeField] float sixAmDelay = 3f;
 
+    [Header("Debug")]
+    [Tooltip("Print the night and each new hour to the Console")]
+    [SerializeField] bool logHours = true;
+
     /// The settings for tonight. Other systems read difficulty from here
     public NightConfig Config { get; private set; }
     public int NightNumber => Config != null ? Config.nightNumber : 0;
 
-    /// In game time from 0 (12 AM) to 6 (6 AM). 1.5 = 1:30 AM
+    /// In-game time from 0 (12 AM) to 6 (6 AM). 1.5 = 1:30 AM
     public float CurrentHour { get; private set; }
-    /// Clock-face hour for the HUD: 12, 1, 2, 3, 4, 5, 6 
+    /// Clock-face hour for the HUD: 12, 1, 2, 3, 4, 5, 6
     public int DisplayHour => Mathf.FloorToInt(CurrentHour) == 0 ? 12 : Mathf.FloorToInt(CurrentHour);
     public bool IsRunning { get; private set; }
 
@@ -73,6 +76,8 @@ public class NightManager : MonoBehaviour {
         lastWholeHour = 0;
         IsRunning = true;
 
+        if (logHours) Debug.Log($"NightManager: Night {NightNumber} started (AI {Config.entityAiLevel}, power {Config.startingPower}%) - 12 AM");
+
         OnNightStarted?.Invoke(Config);
         OnHourChanged?.Invoke(0);
     }
@@ -92,6 +97,7 @@ public class NightManager : MonoBehaviour {
         int wholeHour = Mathf.Min(Mathf.FloorToInt(CurrentHour), EndHour);
         if (wholeHour != lastWholeHour) {
             lastWholeHour = wholeHour;
+            if (logHours) Debug.Log($"NightManager: {DisplayHour} AM");
             OnHourChanged?.Invoke(wholeHour);
         }
 
@@ -106,6 +112,8 @@ public class NightManager : MonoBehaviour {
     #region Win / Lose
     void WinNight() {
         IsRunning = false;
+        if (logHours) Debug.Log($"NightManager: Night {NightNumber} survived!");
+
         OnNightCompleted?.Invoke();
         StartCoroutine(CompleteAfterDelay());
     }
@@ -122,6 +130,8 @@ public class NightManager : MonoBehaviour {
         if (!IsRunning) return;
 
         IsRunning = false;
+        if (logHours) Debug.Log($"NightManager: Night {NightNumber} failed.");
+
         OnNightFailed?.Invoke();
 
         if (GameManager.instance != null) GameManager.instance.FailNight();   // back to menu, progress not saved
@@ -145,6 +155,9 @@ public class NightManager : MonoBehaviour {
     #region Debug (right-click the component header in Play Mode)
     [ContextMenu("Debug/Skip To 5:59 AM")]
     void DebugSkipToEnd() { CurrentHour = EndHour - 0.02f; }
+
+    [ContextMenu("Debug/Skip One Hour")]
+    void DebugSkipHour() { CurrentHour = Mathf.Min(CurrentHour + 1f, EndHour - 0.02f); }
 
     [ContextMenu("Debug/Lose Night")]
     void DebugLoseNight() { LoseNight(); }
