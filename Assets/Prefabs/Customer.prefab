@@ -48,13 +48,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   MaxPatienceTimer: 3
+  BlackOutMultiplier: 2
   GreedValue: 0
   OrderGasChance: 50
-  SnacksAndSoda:
-  - Crush
-  - Snicker
-  - Baja Blast
-  - Nutter Butter
+  SnacksAndSoda: 00000000000000000000000000000000
+  MaxSnacksOptions: 3
   MaxGasStations: 2
   IsBlackOut: 0
   IsInteracting: 0
