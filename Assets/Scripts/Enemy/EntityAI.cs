@@ -15,21 +15,17 @@ public class EntityAI : MonoBehaviour
     private CoverRoute coverRoute;
     private int currentStage;
     private State state = State.Route;
-    private Transform despawnPoint;
     private float waitTimer;
 
-    private void Start() 
-    {
+    private void Start() {
         GameObject targetObject = FindWithTag(targetTag);
-        if (targetObject == null) 
-        {
+        if (targetObject == null) {
             enabled = false;
             return;
         }
 
-        if (coverRoute == null || despawnPoint == null) 
-        {
-            Debug.LogWarning("EntityAI on " + gameObject.name + " has no route or despawn point. It needs to be spawned with SetRoute.");
+        if (coverRoute == null) {
+            Debug.LogWarning("EntityAI on " + gameObject.name + " has no route. It needs to be spawned with SetRoute.");
             enabled = false;
             return;
         }
@@ -112,7 +108,6 @@ public class EntityAI : MonoBehaviour
     public void SetRoute(CoverRoute route) 
     {
         coverRoute = route;
-        despawnPoint = route.DespawnPoint;
     }
 
     private void Teleport(Transform point) 
