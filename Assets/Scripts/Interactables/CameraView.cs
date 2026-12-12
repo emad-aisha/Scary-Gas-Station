@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class CameraView : MonoBehaviour {
@@ -14,7 +15,9 @@ public class CameraView : MonoBehaviour {
 
     }
 
-    public void TurnOnCamera() {
-        CameraLense.SetActive(true);
-    }
+    public void TurnOnCamera() => CameraLense.SetActive(true);
+
+    public void SetCameraName(string newCameraName) => CameraLense.name = newCameraName;
+
+    public string GetCameraName() => CameraLense.name;
 }
