@@ -46,7 +46,7 @@ public class CustomerManager : MonoBehaviour {
 
         if (startSpawn) {
             //spawn the customer into the game
-            Instantiate(TheCustomer, Spawner.transform.position + new Vector3(0, 1, 0), Spawner.transform.rotation);
+            Instantiate(TheCustomer, Spawner.transform.position + new Vector3(0, 6, 0), Spawner.transform.rotation);
             RestCustomerSpawnTimer();
         }
     }
