@@ -3175,11 +3175,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05fc37b3b0eb7a347986b2ae37bcb859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laptop
-  CameraList:
-  - {fileID: 561416985}
-  - {fileID: 1605417075}
-  - {fileID: 1934527412}
-  CameraUI: {fileID: 1364333483}
+  cameraList: []
+  cameraHUD: {fileID: 1364333483}
+  paneRight: {fileID: 0}
+  paneLeft: {fileID: 0}
+  camButtons: []
 --- !u!1 &1274280176
 GameObject:
   m_ObjectHideFlags: 0
