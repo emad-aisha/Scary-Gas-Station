@@ -293,7 +293,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.50980395}
+    m_HighlightedColor: {r: 0.79622644, g: 0.7857102, b: 0.7857102, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -314,7 +314,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1801341540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ChangeCurrentCamIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &183917826
 GameObject:
   m_ObjectHideFlags: 0
@@ -1948,7 +1960,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.50980395}
+    m_HighlightedColor: {r: 0.7843138, g: 0.7843138, b: 0.7843138, a: 0.50980395}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -1969,7 +1981,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1801341540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ChangeCurrentCamIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &686841050
 GameObject:
   m_ObjectHideFlags: 0
@@ -2566,7 +2590,7 @@ GameObject:
   - component: {fileID: 982077214}
   - component: {fileID: 982077213}
   m_Layer: 5
-  m_Name: ReturnToWindowButton
+  m_Name: SwitchToShopButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2635,7 +2659,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 982077214}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ChangeCurrentCamIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &982077214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2888,7 +2924,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.50980395}
+    m_HighlightedColor: {r: 0.7843138, g: 0.7843138, b: 0.7843138, a: 0.50980395}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -2909,7 +2945,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1801341540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ChangeCurrentCamIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1151794242
 GameObject:
   m_ObjectHideFlags: 0
@@ -3175,11 +3223,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05fc37b3b0eb7a347986b2ae37bcb859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Laptop
-  cameraList: []
+  cameraList:
+  - {fileID: 561416985}
+  - {fileID: 1605417075}
+  - {fileID: 1934527412}
   cameraHUD: {fileID: 1364333483}
-  paneRight: {fileID: 0}
-  paneLeft: {fileID: 0}
-  camButtons: []
+  panRight: {fileID: 252481164}
+  panLeft: {fileID: 282271588}
+  camNumber: {fileID: 1835916133}
 --- !u!1 &1274280176
 GameObject:
   m_ObjectHideFlags: 0
@@ -4166,7 +4217,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.50980395}
+    m_HighlightedColor: {r: 0.7843138, g: 0.7843138, b: 0.7843138, a: 0.50980395}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -4187,7 +4238,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1801341540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ChangeCurrentCamIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1584810124
 GameObject:
   m_ObjectHideFlags: 0
@@ -4270,7 +4333,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1584810127}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ExitCamera
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1584810127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4970,7 +5045,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.50980395}
+    m_HighlightedColor: {r: 0.7843138, g: 0.7843138, b: 0.7843138, a: 0.50980395}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -4991,7 +5066,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1801341540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1165944323}
+        m_TargetAssemblyTypeName: Laptop, Assembly-CSharp
+        m_MethodName: ChangeCurrentCamIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1833267390
 GameObject:
   m_ObjectHideFlags: 0
@@ -5400,7 +5487,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 40.9, y: -7.3307495}
-  m_SizeDelta: {x: 171.8806, y: 44.2126}
+  m_SizeDelta: {x: 171.8806, y: 43.74}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1932317155
 MonoBehaviour:

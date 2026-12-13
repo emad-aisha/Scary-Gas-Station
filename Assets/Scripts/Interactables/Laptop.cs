@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using System;
 
 public class Laptop : MonoBehaviour, IClickReaction {
 
@@ -8,12 +10,14 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     [Header("CameraUI")]
     [SerializeField] GameObject cameraHUD;
-    [SerializeField] Button paneRight;
-    [SerializeField] Button paneLeft;
-    [SerializeField] List<Button> camButtons;
+    [SerializeField] Button panRight;
+    [SerializeField] Button panLeft;
+    [SerializeField] TMP_Text camNumber;
+
+    //[Header("Audio")]
 
 
-    int currentCamera = 0;
+    int currentCamera;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,35 +25,21 @@ public class Laptop : MonoBehaviour, IClickReaction {
         for (int i = 0; i < cameraList.Count; i++) {
             cameraList[i].GetComponent<CameraView>().SetCameraName("Cam 0" + (i + 1));
         }
-
         cameraHUD.SetActive(false);
 
-
-
-        paneRight.onClick.AddListener(PaneCamRight);
-        paneLeft.onClick.AddListener(PaneCamLeft);
+        panRight.onClick.AddListener(PaneCamRight);
+        panLeft.onClick.AddListener(PaneCamLeft);
+        currentCamera = 0;
     }
 
     // Update is called once per frame
     void Update() {
-
     }
 
+    //------IClickReaction ------//
     public void OnClickReaction() {
-        Debug.Log("you clicked the laptop");
-
-        if (cameraList.Count >= 0) {
-            cameraList[0].GetComponent<CameraView>().TurnOnCamera();
-            cameraHUD.SetActive(true);
-        }
-        else {
-            Debug.Log("CameraList is empty");
-
-        }
-    }
-
-    void OnSelect(UnityEngine.EventSystems.BaseEventData eventData) {
-        //eventData.
+        cameraHUD.SetActive(true);
+        ChangeCamera();
     }
 
     public void PaneCamRight() {
@@ -58,4 +48,38 @@ public class Laptop : MonoBehaviour, IClickReaction {
     public void PaneCamLeft() {
 
     }
+
+    void ChangeCamera() {
+        cameraList[currentCamera].GetComponent<CameraView>().TurnOnCamera();
+        camNumber.text = cameraList[currentCamera].GetComponent<CameraView>().GetCameraName();
+        TurnOtherCamerasOff();
+    }
+
+    public void ChangeCurrentCamIndex(int index) {
+        currentCamera = index;
+        ChangeCamera();
+    }
+
+    public void TurnOffCamera() {
+        cameraList[currentCamera].GetComponent<CameraView>().TurnOffCamera();
+    }
+    public void ExitCamera() {
+        TurnOffCamera();
+        cameraHUD.SetActive(false);
+    }
+    public void TurnOtherCamerasOff() {
+        for (int i = 0; i < cameraList.Count; i++) {
+            if (i == currentCamera) {
+                continue;
+            }
+            cameraList[i].GetComponent<CameraView>().TurnOffCamera();
+        }
+    }
+
+    //[Obsolete]
+    //void HandleCameraChange() {
+    //
+    //    PlayerDataManager.instance.InvokeCameraChange(currentCamera);
+    //
+    //}
 }
