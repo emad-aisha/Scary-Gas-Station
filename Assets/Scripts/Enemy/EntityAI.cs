@@ -83,6 +83,11 @@ public class EntityAI : MonoBehaviour
 
     private void UpdateFlee() 
     {
+        if(NightManager.instance != null) 
+        {
+            NightManager.instance.LoseNight();
+        }
+
         Destroy(gameObject);
     }
 

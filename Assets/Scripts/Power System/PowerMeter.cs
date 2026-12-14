@@ -27,7 +27,8 @@ public class PowerMeter : MonoBehaviour {
             return;
         }
 
-        Restore();
+        depleted = false;
+        SetPower(StartingPower());
     }
 
     private void Update() 
@@ -41,8 +42,7 @@ public class PowerMeter : MonoBehaviour {
     }
 
     // Call when something starts using power (laptop opened, floodlight on).
-    public void AddUsage() 
-    {
+    public void AddUsage() {
         usageLevel++;
     }
 
@@ -92,6 +92,16 @@ public class PowerMeter : MonoBehaviour {
     private void TestRestore() 
     {
         Restore();
+    }
+
+    private float StartingPower() 
+    {
+        NightManager night = NightManager.instance;
+        if (night == null || night.Config == null) 
+        {
+            return maxPower;
+        }
+        return maxPower * night.Config.startingPower / 100f;
     }
 }
 
