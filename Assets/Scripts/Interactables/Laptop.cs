@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System;
+
 
 public class Laptop : MonoBehaviour, IClickReaction {
 
@@ -22,10 +22,13 @@ public class Laptop : MonoBehaviour, IClickReaction {
     //[Header("Audio")]
 
 
+    [Header("Misc")]
+    [SerializeField] GameObject ShopHUD;
+
+
     int currentCamera;
     float newAngle;
     List<Transform> cameraOgPos;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
@@ -36,13 +39,20 @@ public class Laptop : MonoBehaviour, IClickReaction {
         }
         cameraHUD.SetActive(false);
 
-        panRight.onClick.AddListener(PaneCamRight);
-        panLeft.onClick.AddListener(PaneCamLeft);
         currentCamera = 0;
     }
 
     // Update is called once per frame
     void Update() {
+
+        if (panRight.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle == maxAngle)) {
+            newAngle += additiveAngle;
+        }
+
+        if (panLeft.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle == -maxAngle)) {
+            newAngle -= additiveAngle;
+        }
+
         GetCurrentCamera().localRotation = Quaternion.Lerp(GetCurrentCamera().localRotation, Quaternion.Euler(new Vector3(0, newAngle, 0)), panSpeed);
     }
 
@@ -50,20 +60,6 @@ public class Laptop : MonoBehaviour, IClickReaction {
     public void OnClickReaction() {
         cameraHUD.SetActive(true);
         ChangeCamera();
-    }
-
-    public void PaneCamRight() {
-        if (newAngle == maxAngle) {
-            return;
-        }
-        newAngle += additiveAngle;
-    }
-
-    public void PaneCamLeft() {
-        if (newAngle == -maxAngle) {
-            return;
-        }
-        newAngle -= additiveAngle;
     }
 
     void ChangeCamera() {
