@@ -43,6 +43,12 @@ public class AudioSystem : MonoBehaviour {
     /// </summary>
     public void Play() { SetRandomPitch(); audioSource.Play(); }
 
+    // Playing Certain index
+    /// <summary>
+    /// This creates a Play instance of an audio (The sound overlaps if ran multiple times)
+    /// </summary>
+    public void PlayAtIndex(int index) { SetRandomPitch(); audioSource.PlayOneShot(audioClips[index], volume); }
+
     /// <summary>
     /// This creates a Play instance of an audio (The sound overlaps if ran multiple times)
     /// </summary>

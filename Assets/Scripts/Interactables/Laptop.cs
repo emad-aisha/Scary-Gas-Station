@@ -6,6 +6,9 @@ using TMPro;
 
 public class Laptop : MonoBehaviour, IClickReaction {
 
+    //made the index readable
+    enum AudioIndex { EnterAudio, ExitAudio }
+
     [SerializeField] List<GameObject> cameraList;
 
     [Header("CameraUI")]
@@ -66,10 +69,12 @@ public class Laptop : MonoBehaviour, IClickReaction {
         ChangeCamera();
         Player.GetComponent<Turn>().enabled = false;
         Player.GetComponent<Movement>().enabled = false;
+        GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.EnterAudio);
     }
 
     void ChangeCamera() {
         TurnOtherCamerasOff();
+
         cameraList[currentCamera].GetComponent<CameraView>().TurnOnCamera();
         camNumber.text = cameraList[currentCamera].GetComponent<CameraView>().GetCameraName();
         newAngle = 0;
@@ -77,6 +82,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     public void ChangeCurrentCamIndex(int index) {
         currentCamera = index;
+        cameraList[currentCamera].GetComponent<AudioSystem>().Play();
         ChangeCamera();
     }
 
@@ -93,6 +99,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
         cameraHUD.SetActive(false);
         Player.GetComponent<Turn>().enabled = true;
         Player.GetComponent<Movement>().enabled = true;
+        GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.ExitAudio);
     }
 
     public void TurnOtherCamerasOff() {
