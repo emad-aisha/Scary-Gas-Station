@@ -24,19 +24,22 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     [Header("Misc")]
     [SerializeField] GameObject ShopHUD;
+    [SerializeField] GameObject Player;
 
 
     int currentCamera;
     float newAngle;
-    List<Transform> cameraOgPos;
+    List<Vector3> cameraOgPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
-        cameraOgPos = new List<Transform>();
+        cameraOgPos = new List<Vector3>();
+
         for (int i = 0; i < cameraList.Count; i++) {
             cameraList[i].GetComponent<CameraView>().SetCameraName("Cam 0" + (i + 1));
-            cameraOgPos.Add(cameraList[i].GetComponent<Transform>());
+            cameraOgPos.Add(cameraList[i].transform.localEulerAngles);
         }
+
         cameraHUD.SetActive(false);
 
         currentCamera = 0;
@@ -45,28 +48,31 @@ public class Laptop : MonoBehaviour, IClickReaction {
     // Update is called once per frame
     void Update() {
 
-        if (panRight.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle == maxAngle)) {
+        if (panRight.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle >= maxAngle)) {
             newAngle += additiveAngle;
         }
 
-        if (panLeft.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle == -maxAngle)) {
+        if (panLeft.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle <= -maxAngle)) {
             newAngle -= additiveAngle;
         }
 
-        GetCurrentCamera().localRotation = Quaternion.Lerp(GetCurrentCamera().localRotation, Quaternion.Euler(new Vector3(0, newAngle, 0)), panSpeed);
+        GetCurrentCamera().localRotation = Quaternion.Lerp(GetCurrentCamera().localRotation,
+         Quaternion.Euler(new Vector3(GetCurrentOgCamera().x, GetCurrentOgCamera().y + newAngle, GetCurrentOgCamera().z)), panSpeed);
     }
 
     //------IClickReaction ------//
     public void OnClickReaction() {
         cameraHUD.SetActive(true);
         ChangeCamera();
+        Player.GetComponent<Turn>().enabled = false;
+        Player.GetComponent<Movement>().enabled = false;
     }
 
     void ChangeCamera() {
+        TurnOtherCamerasOff();
         cameraList[currentCamera].GetComponent<CameraView>().TurnOnCamera();
         camNumber.text = cameraList[currentCamera].GetComponent<CameraView>().GetCameraName();
         newAngle = 0;
-        TurnOtherCamerasOff();
     }
 
     public void ChangeCurrentCamIndex(int index) {
@@ -78,12 +84,15 @@ public class Laptop : MonoBehaviour, IClickReaction {
         cameraList[currentCamera].GetComponent<CameraView>().TurnOffCamera();
 
         //reset to og position 
-        GetCurrentCamera().SetLocalPositionAndRotation(cameraOgPos[currentCamera].localPosition, cameraOgPos[currentCamera].localRotation);
+        GetCurrentCamera().localEulerAngles.Set(GetCurrentOgCamera().x,
+          GetCurrentOgCamera().y, GetCurrentOgCamera().z);
     }
 
     public void ExitCamera() {
         TurnOffCamera();
         cameraHUD.SetActive(false);
+        Player.GetComponent<Turn>().enabled = true;
+        Player.GetComponent<Movement>().enabled = true;
     }
 
     public void TurnOtherCamerasOff() {
@@ -95,7 +104,9 @@ public class Laptop : MonoBehaviour, IClickReaction {
         }
     }
 
-    Transform GetCurrentCamera() => cameraList[currentCamera].GetComponent<Transform>();
+    Transform GetCurrentCamera() => cameraList[currentCamera].transform;
+
+    Vector3 GetCurrentOgCamera() => cameraOgPos[currentCamera];
 
 
 }

@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class Turn : MonoBehaviour {
     InputAction moveAction;
 
+    [SerializeField] float startingAngle = 180;
+
     [SerializeField] float inputCooldown = 0.1f;
     [SerializeField] float smoothTime = 0.5f;
     float internalTimer = 0;
@@ -16,7 +18,7 @@ public class Turn : MonoBehaviour {
     void Start() {
         moveAction = InputActionManager.instance.GetAction("Move");
         moveAction.performed += Rotate;
-        newAngle = 180;
+        newAngle = startingAngle;
 
         PlayerDataManager.instance.OnDoorInteract += LookBackOutside;
     }
