@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 
 
+
 public class Laptop : MonoBehaviour, IClickReaction {
 
     //made the index readable
@@ -11,28 +12,37 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     [SerializeField] List<GameObject> cameraList;
 
-    [Header("CameraUI")]
+    [Header("Camera UI")]
     [SerializeField] GameObject cameraHUD;
     [SerializeField] Button panRight;
     [SerializeField] Button panLeft;
     [SerializeField] TMP_Text camNumber;
 
-    [Header("CameraRotation")]
+    [Header("Camera Rotation")]
     [SerializeField] float panSpeed;
     [SerializeField] float maxAngle = 45f;
     [SerializeField] float additiveAngle = 15f;
 
-    //[Header("Audio")]
-
+    [Header("Player UI")]
+    [SerializeField] GameObject Player;
+    [SerializeField] GameObject timeTextDisplay;
+    [SerializeField] GameObject nightDisplay;
+    [SerializeField] GameObject powerTextDisplay;
+    [SerializeField] GameObject powerUsageDisplay;
+    [SerializeField] GameObject orderPopUpDisplay;
 
     [Header("Misc")]
     [SerializeField] GameObject ShopHUD;
-    [SerializeField] GameObject Player;
 
 
     int currentCamera;
     float newAngle;
     List<Vector3> cameraOgPos;
+
+    Vector3 ogTimeTextDisplay;
+    Vector3 ogNightDisplay;
+    Vector3 ogPowerTextDisplay;
+    Vector3 ogPowerUsageDisplay;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
@@ -43,7 +53,14 @@ public class Laptop : MonoBehaviour, IClickReaction {
             cameraOgPos.Add(cameraList[i].transform.localEulerAngles);
         }
 
+        ogTimeTextDisplay = timeTextDisplay.GetComponent<RectTransform>().anchoredPosition;
+        ogNightDisplay = nightDisplay.GetComponent<RectTransform>().anchoredPosition;
+        ogPowerTextDisplay = powerTextDisplay.transform.position;
+        ogPowerUsageDisplay = powerUsageDisplay.transform.position;
+
         cameraHUD.SetActive(false);
+        ShopHUD.SetActive(false);
+        orderPopUpDisplay.SetActive(false);
 
         currentCamera = 0;
     }
@@ -67,9 +84,8 @@ public class Laptop : MonoBehaviour, IClickReaction {
     public void OnClickReaction() {
         cameraHUD.SetActive(true);
         ChangeCamera();
-        Player.GetComponent<Turn>().enabled = false;
-        Player.GetComponent<Movement>().enabled = false;
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.EnterAudio);
+        AdjustHUDToCameraUI();
     }
 
     void ChangeCamera() {
@@ -97,9 +113,9 @@ public class Laptop : MonoBehaviour, IClickReaction {
     public void ExitCamera() {
         TurnOffCamera();
         cameraHUD.SetActive(false);
-        Player.GetComponent<Turn>().enabled = true;
-        Player.GetComponent<Movement>().enabled = true;
+        orderPopUpDisplay.SetActive(true);
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.ExitAudio);
+        ResetUIPositions();
     }
 
     public void TurnOtherCamerasOff() {
@@ -115,5 +131,17 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     Vector3 GetCurrentOgCamera() => cameraOgPos[currentCamera];
 
+    void ResetUIPositions() {
+        timeTextDisplay.GetComponent<RectTransform>().anchoredPosition = ogTimeTextDisplay;
+        nightDisplay.GetComponent<RectTransform>().anchoredPosition = ogNightDisplay;
+        powerTextDisplay.transform.position = ogPowerTextDisplay;
+        powerUsageDisplay.transform.position = ogPowerUsageDisplay;
+    }
 
+    void AdjustHUDToCameraUI() {
+        timeTextDisplay.GetComponent<RectTransform>().anchoredPosition = new Vector3(-95, -158, 0);
+        nightDisplay.GetComponent<RectTransform>().anchoredPosition = new Vector3(-95, -233, 0);
+        powerTextDisplay.transform.position = new Vector3(99.5f, 134.6f, 0);
+        powerUsageDisplay.transform.position = new Vector3(99.5f, 84.6f, 0);
+    }
 }
