@@ -2,79 +2,103 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System;
+
+
 
 public class Laptop : MonoBehaviour, IClickReaction {
 
+    //made the index readable
+    enum AudioIndex { EnterAudio, ExitAudio }
+
     [SerializeField] List<GameObject> cameraList;
 
-    [Header("CameraUI")]
+    [Header("Camera UI")]
     [SerializeField] GameObject cameraHUD;
     [SerializeField] Button panRight;
     [SerializeField] Button panLeft;
     [SerializeField] TMP_Text camNumber;
 
-    [Header("CameraRotation")]
+    [Header("Camera Rotation")]
     [SerializeField] float panSpeed;
     [SerializeField] float maxAngle = 45f;
     [SerializeField] float additiveAngle = 15f;
 
-    //[Header("Audio")]
+    [Header("Player UI")]
+    [SerializeField] GameObject Player;
+    [SerializeField] GameObject timeTextDisplay;
+    [SerializeField] GameObject nightDisplay;
+    [SerializeField] GameObject powerTextDisplay;
+    [SerializeField] GameObject powerUsageDisplay;
+    [SerializeField] GameObject orderPopUpDisplay;
+
+    [Header("Misc")]
+    [SerializeField] GameObject ShopHUD;
 
 
     int currentCamera;
     float newAngle;
-    List<Transform> cameraOgPos;
+    List<Vector3> cameraOgPos;
 
+    Vector3 ogTimeTextDisplay;
+    Vector3 ogNightDisplay;
+    Vector3 ogPowerTextDisplay;
+    Vector3 ogPowerUsageDisplay;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
-        cameraOgPos = new List<Transform>();
+        cameraOgPos = new List<Vector3>();
+
         for (int i = 0; i < cameraList.Count; i++) {
             cameraList[i].GetComponent<CameraView>().SetCameraName("Cam 0" + (i + 1));
-            cameraOgPos.Add(cameraList[i].GetComponent<Transform>());
+            cameraOgPos.Add(cameraList[i].transform.localEulerAngles);
         }
-        cameraHUD.SetActive(false);
 
-        panRight.onClick.AddListener(PaneCamRight);
-        panLeft.onClick.AddListener(PaneCamLeft);
+        ogTimeTextDisplay = timeTextDisplay.GetComponent<RectTransform>().anchoredPosition;
+        ogNightDisplay = nightDisplay.GetComponent<RectTransform>().anchoredPosition;
+        ogPowerTextDisplay = powerTextDisplay.transform.position;
+        ogPowerUsageDisplay = powerUsageDisplay.transform.position;
+
+        cameraHUD.SetActive(false);
+        ShopHUD.SetActive(false);
+        orderPopUpDisplay.SetActive(false);
+
         currentCamera = 0;
     }
 
     // Update is called once per frame
     void Update() {
-        GetCurrentCamera().localRotation = Quaternion.Lerp(GetCurrentCamera().localRotation, Quaternion.Euler(new Vector3(0, newAngle, 0)), panSpeed);
+
+        if (panRight.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle >= maxAngle)) {
+            newAngle += additiveAngle;
+        }
+
+        if (panLeft.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle <= -maxAngle)) {
+            newAngle -= additiveAngle;
+        }
+
+        GetCurrentCamera().localRotation = Quaternion.Lerp(GetCurrentCamera().localRotation,
+         Quaternion.Euler(new Vector3(GetCurrentOgCamera().x, GetCurrentOgCamera().y + newAngle, GetCurrentOgCamera().z)), panSpeed);
     }
 
     //------IClickReaction ------//
     public void OnClickReaction() {
         cameraHUD.SetActive(true);
         ChangeCamera();
-    }
-
-    public void PaneCamRight() {
-        if (newAngle == maxAngle) {
-            return;
-        }
-        newAngle += additiveAngle;
-    }
-
-    public void PaneCamLeft() {
-        if (newAngle == -maxAngle) {
-            return;
-        }
-        newAngle -= additiveAngle;
+        GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.EnterAudio);
+        AdjustHUDToCameraUI();
     }
 
     void ChangeCamera() {
+        TurnOtherCamerasOff();
+
         cameraList[currentCamera].GetComponent<CameraView>().TurnOnCamera();
         camNumber.text = cameraList[currentCamera].GetComponent<CameraView>().GetCameraName();
         newAngle = 0;
-        TurnOtherCamerasOff();
     }
 
     public void ChangeCurrentCamIndex(int index) {
         currentCamera = index;
+        cameraList[currentCamera].GetComponent<AudioSystem>().Play();
         ChangeCamera();
     }
 
@@ -82,12 +106,16 @@ public class Laptop : MonoBehaviour, IClickReaction {
         cameraList[currentCamera].GetComponent<CameraView>().TurnOffCamera();
 
         //reset to og position 
-        GetCurrentCamera().SetLocalPositionAndRotation(cameraOgPos[currentCamera].localPosition, cameraOgPos[currentCamera].localRotation);
+        GetCurrentCamera().localEulerAngles.Set(GetCurrentOgCamera().x,
+          GetCurrentOgCamera().y, GetCurrentOgCamera().z);
     }
 
     public void ExitCamera() {
         TurnOffCamera();
         cameraHUD.SetActive(false);
+        orderPopUpDisplay.SetActive(true);
+        GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.ExitAudio);
+        ResetUIPositions();
     }
 
     public void TurnOtherCamerasOff() {
@@ -99,7 +127,21 @@ public class Laptop : MonoBehaviour, IClickReaction {
         }
     }
 
-    Transform GetCurrentCamera() => cameraList[currentCamera].GetComponent<Transform>();
+    Transform GetCurrentCamera() => cameraList[currentCamera].transform;
 
+    Vector3 GetCurrentOgCamera() => cameraOgPos[currentCamera];
 
+    void ResetUIPositions() {
+        timeTextDisplay.GetComponent<RectTransform>().anchoredPosition = ogTimeTextDisplay;
+        nightDisplay.GetComponent<RectTransform>().anchoredPosition = ogNightDisplay;
+        powerTextDisplay.transform.position = ogPowerTextDisplay;
+        powerUsageDisplay.transform.position = ogPowerUsageDisplay;
+    }
+
+    void AdjustHUDToCameraUI() {
+        timeTextDisplay.GetComponent<RectTransform>().anchoredPosition = new Vector3(-95, -158, 0);
+        nightDisplay.GetComponent<RectTransform>().anchoredPosition = new Vector3(-95, -233, 0);
+        powerTextDisplay.transform.position = new Vector3(99.5f, 134.6f, 0);
+        powerUsageDisplay.transform.position = new Vector3(99.5f, 84.6f, 0);
+    }
 }

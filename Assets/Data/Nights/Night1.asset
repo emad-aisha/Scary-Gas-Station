@@ -22,4 +22,4 @@ MonoBehaviour:
   hasCustomerRush: 0
   rushStartHour: 3
   rushSpawnMultiplier: 2
-  startingPower: 100
+  startingPower: 40
