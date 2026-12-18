@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public class Floodlight : MonoBehaviour 
-{
+public class Floodlight : MonoBehaviour {
     [SerializeField] private OnButtonHold holdButton;
     [SerializeField] private Light floodLight;
+
+    private PowerMeter powerMeter;
 
     private bool isOn;
 
@@ -12,6 +13,7 @@ public class Floodlight : MonoBehaviour
     void Start() 
     {
         floodLight.enabled = false;
+        powerMeter = FindAnyObjectByType<PowerMeter>();
     }
 
 
@@ -24,11 +26,31 @@ public class Floodlight : MonoBehaviour
         }
         isOn = shouldBeOn;
         floodLight.enabled = isOn;
+        UpdatePowerUsage();
     }
 
     void OnDisable() 
     {
+        if (isOn && powerMeter != null) 
+        {
+            powerMeter.RemoveUsage();
+        }
         isOn = false;
         floodLight.enabled = false;
+    }
+
+    private void UpdatePowerUsage() {
+        if (powerMeter == null) 
+        {
+            return;
+        }
+        if (isOn) 
+        {
+            powerMeter.AddUsage();
+        }
+        else 
+        {
+            powerMeter.RemoveUsage();
+        }
     }
 }

@@ -5,12 +5,16 @@ using TMPro;
 
 
 
+
 public class Laptop : MonoBehaviour, IClickReaction {
 
     //made the index readable
     enum AudioIndex { EnterAudio, ExitAudio }
 
     [SerializeField] List<GameObject> cameraList;
+
+    PowerMeter powerMeter;
+    bool powerUsageActive;
 
     [Header("Camera UI")]
     [SerializeField] GameObject cameraHUD;
@@ -46,6 +50,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
+        powerMeter = FindAnyObjectByType<PowerMeter>();
         cameraOgPos = new List<Vector3>();
 
         for (int i = 0; i < cameraList.Count; i++) {
@@ -82,6 +87,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
 
     //------IClickReaction ------//
     public void OnClickReaction() {
+        SetPowerUsage(true);   //for camera power usage
         cameraHUD.SetActive(true);
         ChangeCamera();
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.EnterAudio);
@@ -111,6 +117,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
     }
 
     public void ExitCamera() {
+        SetPowerUsage(false); //for camera power usage
         TurnOffCamera();
         cameraHUD.SetActive(false);
         orderPopUpDisplay.SetActive(true);
@@ -143,5 +150,19 @@ public class Laptop : MonoBehaviour, IClickReaction {
         nightDisplay.GetComponent<RectTransform>().anchoredPosition = new Vector3(-95, -233, 0);
         powerTextDisplay.transform.position = new Vector3(99.5f, 134.6f, 0);
         powerUsageDisplay.transform.position = new Vector3(99.5f, 84.6f, 0);
+    }
+
+    void SetPowerUsage (bool active) {
+        if (powerMeter == null || powerUsageActive == active) {
+            return;
+        }
+
+        powerUsageActive = active;
+        if (active) {
+            powerMeter.AddUsage();
+        }
+        else {
+            powerMeter.RemoveUsage();
+        }
     }
 }
