@@ -5,6 +5,7 @@ public class CoverRoute : MonoBehaviour
     [SerializeField] private Transform[] coverPoints;
     [SerializeField] private Transform spawnPoint;
 
+    [SerializeField] public Floodlight FloodlightRoute;
     public int Count => coverPoints.Length;
 
     public Transform SpawnPoint => spawnPoint;

@@ -3,12 +3,12 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 
 
-public class EntityAI : MonoBehaviour 
-{
+public class EntityAI : MonoBehaviour {
     private enum State { Route, Pause, Flee }
 
     [SerializeField] private string targetTag;
     [SerializeField] private float waitDuration;
+    [SerializeField] private float retreatInterval = 0.75f;
 
 
     private Transform target;
@@ -16,6 +16,7 @@ public class EntityAI : MonoBehaviour
     private int currentStage;
     private State state = State.Route;
     private float waitTimer;
+    private float retreatTimer;
 
     private void Start() {
         GameObject targetObject = FindWithTag(targetTag);
@@ -32,12 +33,11 @@ public class EntityAI : MonoBehaviour
 
         target = targetObject.transform;
         waitTimer = waitDuration;
+        retreatTimer = retreatInterval;
     }
     // Update is called once per frame
-    private void Update() 
-    {
-        switch (state) 
-        {
+    private void Update() {
+        switch (state) {
             case State.Route:
                 UpdateRoute();
                 break;
@@ -50,16 +50,20 @@ public class EntityAI : MonoBehaviour
         }
     }
 
-    private void UpdateRoute() 
-    {
-        if (waitTimer > 0f) 
-        {
+    private void UpdateRoute() {
+        if (IsFloodLightOn()) {
+            UpdateRetreat();
+            return;
+        }
+        retreatTimer = retreatInterval;
+
+        if (waitTimer > 0f) {
             waitTimer -= Time.deltaTime;
             return;
         }
+        
 
-        if (currentStage < coverRoute.Count) 
-        {
+        if (currentStage < coverRoute.Count) {
             Teleport(coverRoute.GetPoint(currentStage));
             currentStage++;
             waitTimer = waitDuration;
@@ -71,20 +75,16 @@ public class EntityAI : MonoBehaviour
         state = State.Pause;
     }
 
-    private void UpdatePause() 
-    {
-        if (waitTimer > 0f) 
-        {
+    private void UpdatePause() {
+        if (waitTimer > 0f) {
             waitTimer -= Time.deltaTime;
             return;
         }
         state = State.Flee;
     }
 
-    private void UpdateFlee() 
-    {
-        if(NightManager.instance != null) 
-        {
+    private void UpdateFlee() {
+        if (NightManager.instance != null) {
             NightManager.instance.LoseNight();
         }
 
@@ -93,31 +93,50 @@ public class EntityAI : MonoBehaviour
 
 
 
-    private GameObject FindWithTag(string tagName) 
-    {
-        if (string.IsNullOrEmpty(tagName)) 
-        {
+    private GameObject FindWithTag(string tagName) {
+        if (string.IsNullOrEmpty(tagName)) {
             Debug.LogWarning("A tag field is not set for EntityAI on " + gameObject.name);
             return null;
         }
 
         GameObject found = GameObject.FindGameObjectWithTag(tagName);
-        if (found == null) 
-        {
+        if (found == null) {
             Debug.LogWarning("No GameObject found with tag " + tagName + " for EntityAI on " + gameObject.name);
         }
 
         return found;
     }
 
-    public void SetRoute(CoverRoute route) 
-    {
+    public void SetRoute(CoverRoute route) {
         coverRoute = route;
     }
 
-    private void Teleport(Transform point) 
-    { 
+    private void Teleport(Transform point) {
         transform.position = new Vector3(point.position.x, transform.position.y, point.position.z);
+    }
+
+    private bool IsFloodLightOn() 
+    {
+        Floodlight floodlight = coverRoute.FloodlightRoute;
+        return floodlight != null && floodlight.IsOn;
+    }
+
+    private void UpdateRetreat() {
+        retreatTimer -= Time.deltaTime;
+        if (retreatTimer > 0) {
+            return;
+        }
+
+        retreatTimer = retreatInterval;
+        waitTimer = waitDuration;
+        currentStage--;
+
+        if (currentStage <= 0) {
+            Destroy(gameObject);
+            return;
+        }
+
+        Teleport(coverRoute.GetPoint(currentStage - 1));
     }
 }
 
