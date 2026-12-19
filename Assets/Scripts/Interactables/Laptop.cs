@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEngine.InputSystem;
 
 
 
@@ -35,15 +36,22 @@ public class Laptop : MonoBehaviour, IClickReaction {
     [Header("Misc")]
     [SerializeField] GameObject ShopHUD;
 
-
+    //camera
     int currentCamera;
     float newAngle;
-    List<Vector3> cameraOgPos;
 
+    //positioning
+    List<Vector3> cameraOgPos;
     Vector3 ogTimeTextDisplay;
     Vector3 ogNightDisplay;
     Vector3 ogPowerTextDisplay;
     Vector3 ogPowerUsageDisplay;
+
+    //inputActions
+    InputAction numPad;
+    InputAction moveControls;
+
+    Vector2 MoveAmount;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
@@ -64,16 +72,19 @@ public class Laptop : MonoBehaviour, IClickReaction {
         orderPopUpDisplay.SetActive(false);
 
         currentCamera = 0;
+        numPad = InputActionManager.instance.GetAction("NumPad");
+        moveControls = InputActionManager.instance.GetAction("Move");
+
     }
 
     // Update is called once per frame
     void Update() {
-
-        if (panRight.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle >= maxAngle)) {
+        //((moveControls.ReadValue<int>() <= 0) || panRight.GetComponent<OnButtonHold>().GetisTurning())
+        if ((GetRightKeyButtonPress() || panRight.GetComponent<OnButtonHold>().GetisTurning()) && !(newAngle >= maxAngle)) {
             newAngle += additiveAngle;
         }
 
-        if (panLeft.GetComponent<OnButtonHold>().GetisTurning() && !(newAngle <= -maxAngle)) {
+        if ((GetLeftKeyButtonPress() || panLeft.GetComponent<OnButtonHold>().GetisTurning()) && !(newAngle <= -maxAngle)) {
             newAngle -= additiveAngle;
         }
 
@@ -117,7 +128,6 @@ public class Laptop : MonoBehaviour, IClickReaction {
         orderPopUpDisplay.SetActive(true);
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.ExitAudio);
         ResetUIPositions();
-
     }
 
     public void TurnOtherCamerasOff() {
@@ -145,5 +155,25 @@ public class Laptop : MonoBehaviour, IClickReaction {
         nightDisplay.GetComponent<RectTransform>().anchoredPosition = new Vector3(-95, -233, 0);
         powerTextDisplay.transform.position = new Vector3(99.5f, 134.6f, 0);
         powerUsageDisplay.transform.position = new Vector3(99.5f, 84.6f, 0);
+    }
+
+    //for panning on keyboard controls
+    bool GetRightKeyButtonPress() {
+        if (moveControls.activeControl?.IsPressed() != null && moveControls.ReadValue<Vector2>().x >= 0f) {
+            return true;
+        }
+        else if (moveControls.WasReleasedThisFrame()) {
+            //return false
+        }
+        return false;
+    }
+    bool GetLeftKeyButtonPress() {
+        if (moveControls.activeControl?.IsPressed() != null && moveControls.ReadValue<Vector2>().x <= 0f) {
+            return true;
+        }
+        else if (moveControls.WasReleasedThisFrame()) {
+            //return false
+        }
+        return false;
     }
 }
