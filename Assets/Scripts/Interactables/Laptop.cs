@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 
 
@@ -86,6 +87,8 @@ public class Laptop : MonoBehaviour, IClickReaction {
         ChangeCamera();
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.EnterAudio);
         AdjustHUDToCameraUI();
+
+        Player.GetComponent<InteractClick>().enabled = false;
     }
 
     void ChangeCamera() {
@@ -97,6 +100,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
     }
 
     public void ChangeCurrentCamIndex(int index) {
+        Debug.Log("ChangeCurrentCamIndex was clicked");
         currentCamera = index;
         cameraList[currentCamera].GetComponent<AudioSystem>().Play();
         ChangeCamera();
@@ -111,11 +115,14 @@ public class Laptop : MonoBehaviour, IClickReaction {
     }
 
     public void ExitCamera() {
+        Debug.Log("Exit was clicked");
+        Player.GetComponent<InteractClick>().enabled = true;
         TurnOffCamera();
         cameraHUD.SetActive(false);
         orderPopUpDisplay.SetActive(true);
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.ExitAudio);
         ResetUIPositions();
+
     }
 
     public void TurnOtherCamerasOff() {
