@@ -100,7 +100,6 @@ public class Laptop : MonoBehaviour, IClickReaction {
     }
 
     public void ChangeCurrentCamIndex(int index) {
-        Debug.Log("ChangeCurrentCamIndex was clicked");
         currentCamera = index;
         cameraList[currentCamera].GetComponent<AudioSystem>().Play();
         ChangeCamera();
@@ -115,7 +114,6 @@ public class Laptop : MonoBehaviour, IClickReaction {
     }
 
     public void ExitCamera() {
-        Debug.Log("Exit was clicked");
         Player.GetComponent<InteractClick>().enabled = true;
         TurnOffCamera();
         cameraHUD.SetActive(false);
