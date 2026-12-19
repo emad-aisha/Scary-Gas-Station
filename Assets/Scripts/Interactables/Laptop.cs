@@ -87,8 +87,6 @@ public class Laptop : MonoBehaviour, IClickReaction {
         ChangeCamera();
         GetComponent<AudioSystem>().PlayAtIndex((int)AudioIndex.EnterAudio);
         AdjustHUDToCameraUI();
-
-        Player.GetComponent<InteractClick>().enabled = false;
     }
 
     void ChangeCamera() {
@@ -114,7 +112,6 @@ public class Laptop : MonoBehaviour, IClickReaction {
     }
 
     public void ExitCamera() {
-        Player.GetComponent<InteractClick>().enabled = true;
         TurnOffCamera();
         cameraHUD.SetActive(false);
         orderPopUpDisplay.SetActive(true);
