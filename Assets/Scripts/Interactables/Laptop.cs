@@ -51,7 +51,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
     InputAction numPad;
     InputAction moveControls;
 
-    Vector2 MoveAmount;
+    int numPadValue;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
@@ -72,14 +72,16 @@ public class Laptop : MonoBehaviour, IClickReaction {
         orderPopUpDisplay.SetActive(false);
 
         currentCamera = 0;
-        numPad = InputActionManager.instance.GetAction("NumPad");
         moveControls = InputActionManager.instance.GetAction("Move");
-
+        numPad = InputActionManager.instance.GetAction("NumPad");
+        numPad.performed += GetNumPadNumber;
     }
 
     // Update is called once per frame
     void Update() {
-        //((moveControls.ReadValue<int>() <= 0) || panRight.GetComponent<OnButtonHold>().GetisTurning())
+        //have to set the value because of the scale not adding in time 
+        numPadValue = (int)numPad.ReadValue<float>();
+
         if ((GetRightKeyButtonPress() || panRight.GetComponent<OnButtonHold>().GetisTurning()) && !(newAngle >= maxAngle)) {
             newAngle += additiveAngle;
         }
@@ -176,4 +178,7 @@ public class Laptop : MonoBehaviour, IClickReaction {
         }
         return false;
     }
+
+    void GetNumPadNumber(InputAction.CallbackContext eventData) => ChangeCurrentCamIndex(numPadValue);
+
 }
